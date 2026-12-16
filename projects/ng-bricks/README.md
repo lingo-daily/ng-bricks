@@ -22,6 +22,11 @@ Material dependencies go into the chunk of the route that uses it. For example, 
 `ApplicationUpdates` in its root component and `FileUplink` on a lazy route, and `FileUplink`'s
 tabs, chips and form fields stay out of the initial bundle.
 
+`@angular/service-worker` is an optional peer dependency: only `application-updates` needs it, so
+npm doesn't install it for you. Apps that use `ApplicationUpdates` (or import from the package
+root, which re-exports it) must have it installed themselves. Apps that use only the other entry
+points don't need it.
+
 ### FileUplink
 
 `FileUplink` (selector `ldpk-file-uplink`) is a standalone Angular Material component that lets a
@@ -119,6 +124,9 @@ how wide it is are up to the app (see [Recommended styling](#recommended-styling
 
 #### Prerequisites
 
+- `@angular/service-worker` is installed in the app (`ng add @angular/pwa`, or
+  `npm install @angular/service-worker`). It is an optional peer dependency of this package, so it
+  isn't installed automatically.
 - The app registers the Angular service worker (`provideServiceWorker(...)`) and uses the router.
 - `ngsw-config.json` provides `appData` with a `version` (and optionally a `description`), matching
   the exported `LdpkAppData` interface:
@@ -197,7 +205,8 @@ All labels are plain inputs so i18n stays outside the component.
 
 The card is never shown on init. To preview it without deploying a new version, post the
 `LDPK.application-updates.show-demo` window message (exported as
-`APPLICATION_UPDATES_SHOW_DEMO_MESSAGE`), e.g. from the browser console:
+`APPLICATION_UPDATES_SHOW_DEMO_MESSAGE` from both `@lingo-daily/ng-bricks/messaging` and
+`@lingo-daily/ng-bricks/application-updates`), e.g. from the browser console:
 
 ```javascript
 window.postMessage('LDPK.application-updates.show-demo', '*');

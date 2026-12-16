@@ -41,7 +41,14 @@ because almost every app has it.
 2. **Confirm the guard against a missing package.** Make sure no entry point other than
    `application-updates` imports `@angular/service-worker`, directly or through a shared file
    (`grep -rn "service-worker" projects/ng-bricks --include=*.ts`). Today only `sw-update.service.ts`
-   and its spec files import it.
+   and its spec files import it directly.
+
+   **Found while implementing:** `theme-showcase` imported `APPLICATION_UPDATES_SHOW_DEMO_MESSAGE`
+   from `@lingo-daily/ng-bricks/application-updates`, so it pulled in `@angular/service-worker`
+   indirectly. The issue's table missed this. Fix: the constant now lives in
+   `projects/ng-bricks/messaging/src/messaging.constants.ts`, is exported from
+   `@lingo-daily/ng-bricks/messaging`, and is re-exported from `application-updates` so that
+   existing imports keep working. `theme-showcase` and its spec import it from `messaging`.
 
 3. **Document the requirement.** In `projects/ng-bricks/README.md`:
    - Under `### ApplicationUpdates` → `#### Prerequisites` (around line 120), add a bullet saying that
@@ -73,3 +80,17 @@ because almost every app has it.
 
 - 2026-12-17: Created LIB-18 from GitHub #13 and moved it to In Progress. Created the branch and
   wrote this plan. No code changes yet.
+- 2026-12-17: Implemented steps 1–6.
+  - `peerDependenciesMeta` added. `npm run version:sync` keeps it, and the built
+    `dist/ng-bricks/package.json` has it.
+  - Constant moved to `messaging` (see step 2). In the built FESM bundles, only
+    `application-updates` imports `@angular/service-worker`.
+  - README: added a note on the optional peer under "Components", a new ApplicationUpdates
+    prerequisite, and both export locations for the demo constant. The README wasn't
+    Prettier-clean on `main`, so I left its formatting alone. The changed TS files are Prettier-formatted.
+  - `npm run build` passes, and `ng test` passes 76/76.
+  - Fresh-app check: I packed the library into a new Angular 22 app (`ng new`) and installed it.
+    `@angular/service-worker` is not installed and isn't in `package-lock.json`, while `material`
+    and `cdk` are. An app using `FileUplink` and `ThemeShowcase` builds. The only warning is the
+    default 500 kB initial-bundle budget, caused by ThemeShowcase's Material modules.
+  - Left: step 7 (PR, `Closes #13`). Use `/curtail`.

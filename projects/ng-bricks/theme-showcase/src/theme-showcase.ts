@@ -12,8 +12,10 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { APPLICATION_UPDATES_SHOW_DEMO_MESSAGE } from '@lingo-daily/ng-bricks/application-updates';
-import { MessagingService } from '@lingo-daily/ng-bricks/messaging';
+import {
+  APPLICATION_UPDATES_SHOW_DEMO_MESSAGE,
+  MessagingService,
+} from '@lingo-daily/ng-bricks/messaging';
 
 @Component({
   imports: [
