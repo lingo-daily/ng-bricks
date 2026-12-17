@@ -1,8 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
-import { APPLICATION_UPDATES_SHOW_DEMO_MESSAGE } from '@lingo-daily/ng-bricks/application-updates';
-import { MessagingService } from '@lingo-daily/ng-bricks/messaging';
+import {
+  APPLICATION_UPDATES_SHOW_DEMO_MESSAGE,
+  MessagingService,
+} from '@lingo-daily/ng-bricks/messaging';
 import { ThemeShowcase } from './theme-showcase';
 
 describe('ThemeShowcase', () => {

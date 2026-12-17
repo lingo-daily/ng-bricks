@@ -11,6 +11,11 @@
     "@angular/service-worker": "^22.0.0",
     "rxjs": "^7.4.0"
   },
+  "peerDependenciesMeta": {
+    "@angular/service-worker": {
+      "optional": true
+    }
+  },
   "dependencies": {
     "tslib": "^2.3.0"
   },

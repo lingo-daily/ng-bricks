@@ -5,7 +5,10 @@ import { type MatButtonAppearance, MatButtonModule } from '@angular/material/but
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { NavigationEnd, Router } from '@angular/router';
-import { MessagingService } from '@lingo-daily/ng-bricks/messaging';
+import {
+  APPLICATION_UPDATES_SHOW_DEMO_MESSAGE,
+  MessagingService,
+} from '@lingo-daily/ng-bricks/messaging';
 import {
   debounceTime,
   filter,
@@ -20,8 +23,8 @@ import {
 import { SwUpdateService } from './sw-update.service';
 import { updateCheckDebounce } from './update-check-debounce';
 
-/** Message (from this or another tab) that makes `ldpk-application-updates` show a demo update card. */
-export const APPLICATION_UPDATES_SHOW_DEMO_MESSAGE = 'LDPK.application-updates.show-demo';
+/** Re-exported for compatibility: the constant lives in `@lingo-daily/ng-bricks/messaging`. */
+export { APPLICATION_UPDATES_SHOW_DEMO_MESSAGE };
 
 const DEFAULT_DEMO_CURRENT_VERSION = '1.0.0';
 
